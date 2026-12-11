@@ -1,7 +1,8 @@
+
 resource "aws_security_group" "cloudsphere_web_sg" {
   name        = "CloudSphere-Web-SG"
   description = "CloudSphere Web Server Security Group"
-  vpc_id      = aws_vpc.cloudsphere_vpc.id
+  vpc_id      = var.vpc_id
 
   ingress {
     from_port   = 80

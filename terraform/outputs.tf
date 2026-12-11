@@ -1,24 +1,33 @@
+
 output "vpc_id" {
   description = "CloudSphere VPC ID"
-  value       = aws_vpc.cloudsphere_vpc.id
+  value       = module.vpc.vpc_id
 }
 
 output "public_subnet_id" {
-  description = "CloudSphere Public Subnet ID"
-  value       = aws_subnet.public_subnet.id
+  value = module.vpc.public_subnet_id
 }
 
 output "private_subnet_id" {
-  description = "CloudSphere Private Subnet ID"
-  value       = aws_subnet.private_subnet.id
+  value = module.vpc.private_subnet_id
 }
 
 output "internet_gateway_id" {
-  description = "CloudSphere Internet Gateway ID"
-  value       = aws_internet_gateway.cloudsphere_igw.id
+  value = module.vpc.internet_gateway_id
 }
 
 output "security_group_id" {
-  description = "CloudSphere Web Security Group ID"
-  value       = aws_security_group.cloudsphere_web_sg.id
+  value = module.security_group.security_group_id
+}
+
+output "ec2_instance_id" {
+  value = module.ec2.instance_id
+}
+
+output "ec2_public_ip" {
+  value = module.ec2.public_ip
+}
+
+output "ec2_private_ip" {
+  value = module.ec2.private_ip
 }

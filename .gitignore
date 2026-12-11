@@ -5,3 +5,19 @@
 terraform.tfstate
 terraform.tfstate.backup
 __pycache__/
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfstate*
+*.tfplan
+*.tfvars
+*.tfvars.json
+
+# Credentials
+.env
+*.pem
+*.key
+
+# Python
+__pycache__/
