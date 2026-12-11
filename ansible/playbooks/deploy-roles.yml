@@ -1,0 +1,8 @@
+---
+- name: Deploy CloudSphere Enterprise using Ansible Roles
+  hosts: webservers
+  become: yes
+
+  roles:
+    - nginx
+    - website

@@ -1,0 +1,37 @@
+
+---
+- name: Deploy CloudSphere Enterprise Website
+  hosts: webservers
+  become: true
+
+  tasks:
+    - name: Ensure Nginx is installed
+      apt:
+        name: nginx
+        state: present
+        update_cache: yes
+
+    - name: Ensure Nginx is running
+      service:
+        name: nginx
+        state: started
+        enabled: yes
+
+    - name: Deploy CloudSphere website
+      copy:
+        src: ../../app/index.html
+        dest: /var/www/html/index.html
+        owner: www-data
+        group: www-data
+        mode: '0644'
+
+    - name: Verify website response
+      uri:
+        url: http://localhost
+        return_content: yes
+      register: website_response
+
+    - name: Display deployment result
+      debug:
+        msg: "CloudSphere website deployed successfully!"
+

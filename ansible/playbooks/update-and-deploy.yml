@@ -1,0 +1,42 @@
+---
+- name: Pull Latest Code from GitHub
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  tasks:
+    - name: Update CloudSphere repository
+      ansible.builtin.git:
+        repo: https://github.com/kartik200520/CloudSphere-Enterprise.git
+        dest: /home/ubuntu/CloudSphere-Enterprise
+        version: main
+        update: yes
+
+- name: Deploy Website to AWS EC2
+  hosts: webservers
+  become: true
+
+  tasks:
+    - name: Ensure Nginx is running
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: yes
+
+    - name: Deploy latest website
+      ansible.builtin.copy:
+        src: ../../app/index.html
+        dest: /var/www/html/index.html
+        owner: www-data
+        group: www-data
+        mode: '0644'
+
+    - name: Verify website
+      ansible.builtin.uri:
+        url: http://localhost
+        return_content: yes
+      register: website_response
+
+    - name: Show deployment status
+      ansible.builtin.debug:
+        msg: "Latest CloudSphere website deployed successfully!"

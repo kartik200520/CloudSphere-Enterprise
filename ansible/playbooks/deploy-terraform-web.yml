@@ -1,0 +1,8 @@
+---
+- name: Deploy CloudSphere Website on Terraform EC2
+  hosts: terraform_web
+  become: yes
+
+  roles:
+    - nginx
+    - website
