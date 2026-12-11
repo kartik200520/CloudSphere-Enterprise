@@ -1,4 +1,3 @@
-
 pipeline {
     agent any
 
@@ -29,6 +28,18 @@ pipeline {
         stage('Verify Website') {
             steps {
                 bat 'if exist app\\index.html (echo CloudSphere website file found) else (echo Website file missing & exit /b 1)'
+            }
+        }
+
+        stage('Build Docker Image') {
+            steps {
+                bat '"C:/Users/Admin/AppData/Local/Programs/DockerDesktop/resources/bin/docker.exe" build -t cloudsphere-web:%BUILD_NUMBER% .'
+            }
+        }
+
+        stage('Verify Docker Image') {
+            steps {
+                bat '"C:/Users/Admin/AppData/Local/Programs/DockerDesktop/resources/bin/docker.exe" image inspect cloudsphere-web:%BUILD_NUMBER%'
             }
         }
     }
