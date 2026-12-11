@@ -13,7 +13,7 @@ module "ec2" {
   source = "./modules/ec2"
 
   ami_id               = "ami-02254f23edf01d2b6"
-  instance_type        = "t3.micro"
+  instance_type        = var.instance_type
   subnet_id            = module.vpc.public_subnet_id
   security_group_id    = module.security_group.security_group_id
   key_name             = "CloudSphere-Key"
