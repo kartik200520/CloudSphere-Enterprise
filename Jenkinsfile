@@ -70,6 +70,39 @@ pipeline {
                 '''
             }
         }
+
+        stage('Verify Container Health') {
+            steps {
+                sh '''
+                    set -eu
+
+                    echo "Waiting for Docker health check..."
+
+                    for i in $(seq 1 12); do
+                        HEALTH=$(docker inspect \
+                          --format='{{.State.Health.Status}}' \
+                          cloudsphere-jenkins-container)
+
+                        echo "Health status: $HEALTH"
+
+                        if [ "$HEALTH" = "healthy" ]; then
+                            echo "Docker Container HEALTHY SUCCESS"
+                            exit 0
+                        fi
+
+                        if [ "$HEALTH" = "unhealthy" ]; then
+                            echo "Docker Container is UNHEALTHY"
+                            exit 1
+                        fi
+
+                        sleep 5
+                    done
+
+                    echo "Health check timed out"
+                    exit 1
+                '''
+            }
+        }
     }
 
     post {
